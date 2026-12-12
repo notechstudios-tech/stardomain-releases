@@ -17,7 +17,10 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var url = a.href, m;
-      if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
         gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
       } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
         gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
@@ -321,6 +324,9 @@
     </a>
   </div>
   <div class="version-note">Android 5.0+ &nbsp;·&nbsp; Free &nbsp;·&nbsp; v1.0.0</div>
+  <div class="obtainium" style="margin-top:16px">
+    <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/notechstudios-tech/stardomain-releases" title="Install with Obtainium to get automatic updates from GitHub"><img src="/badge_obtainium.png" alt="Get it on Obtainium" width="161" height="48"></a>
+  </div>
 </section>
 
 <section class="features">
